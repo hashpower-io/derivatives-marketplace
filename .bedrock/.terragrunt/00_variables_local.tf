@@ -19,8 +19,22 @@ locals {
   # GITHUB ACTIONS CI/CD
   ################################
   # Hardcoded GitHub org/repo (won't change)
-  # NOTE: Case-sensitive! Must match GitHub exactly (capital L in Lumerin)
-  github_org_repo = "Lumerin-protocol/derivatives-marketplace"
+  # NOTE: Case-sensitive! Must match GitHub exactly
+  # Name-only form (older repos). Transferred repos default to immutable
+  # subjects (`org@id/repo@id`) — see github_org_repo_oidc. Trust both so
+  # toggling GitHub's "use_immutable_subject" does not break
+  # AssumeRoleWithWebIdentity.
+  github_org_repo = "hashpower-io/derivatives-marketplace"
+
+  # From GET /repos/hashpower-io/derivatives-marketplace/actions/oidc/customization/sub
+  #   use_immutable_subject=true
+  #   sub_claim_prefix=repo:hashpower-io@360758335/derivatives-marketplace@1151621800
+  github_org_repo_oidc = "hashpower-io@360758335/derivatives-marketplace@1151621800"
+
+  github_org_repo_trust = [
+    local.github_org_repo_oidc,
+    local.github_org_repo,
+  ]
 
   # Auto-derive branch filter based on environment lifecycle
   # DEV uses a list to allow both dev and cicd/* branches; STG/PRD use single-item lists
