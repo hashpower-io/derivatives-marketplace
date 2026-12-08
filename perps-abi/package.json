@@ -6,7 +6,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lumerin-protocol/derivatives-marketplace.git",
+    "url": "git+https://github.com/hashpower-io/derivatives-marketplace.git",
     "directory": "perps-abi"
   },
   "keywords": ["hashpower", "perps", "perpetuals", "clob", "hashprice", "abi", "base", "viem"],
