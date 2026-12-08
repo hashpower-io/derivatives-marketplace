@@ -41,12 +41,13 @@ resource "aws_iam_role" "github_actions_derivatives" {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = concat(
+            "token.actions.githubusercontent.com:sub" = flatten([
+              for repo in local.github_org_repo_trust :
               var.create_core ? [
                 for branch_filter in local.github_branch_filter :
-                "repo:Lumerin-protocol/derivatives-marketplace:${branch_filter}"
+                "repo:${repo}:${branch_filter}"
               ] : []
-            )
+            ])
           }
         }
       }
