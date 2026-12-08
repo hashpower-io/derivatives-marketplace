@@ -6,11 +6,11 @@ Terraform/Terragrunt infrastructure for deploying the Lumerin Derivatives Market
 
 Infrastructure as Code for the derivatives-marketplace repository, co-located with application code and CI/CD pipeline.
 
-**Perps keeper (ECS):** Deprecated as of 2026-Q2. Unified cross-venue liquidation runs from [collateral-margin](https://github.com/Lumerin-protocol/collateral-margin) (`svc-col-mar-keeper-*` on the shared `ecs-derivatives-marketplace-*` cluster). Set `perpskeeper_service.create = false` in bedrock tfvars and apply to remove legacy resources.
+**Perps keeper (ECS):** Deprecated as of 2026-Q2. Unified cross-venue liquidation runs from [collateral-margin](https://github.com/hashpower-io/collateral-margin) (`svc-col-mar-keeper-*` on the shared `ecs-derivatives-marketplace-*` cluster). Set `perpskeeper_service.create = false` in bedrock tfvars and apply to remove legacy resources.
 
 ## Architecture
 
-- **Source**: GitHub repository (`lumerin-protocol/derivatives-marketplace`)
+- **Source**: GitHub repository (`hashpower-io/derivatives-marketplace`)
 - **Registry**: GitHub Container Registry (GHCR)
 - **IaC**: Terraform/Terragrunt
 - **Deployment**: GitHub Actions with AWS OIDC

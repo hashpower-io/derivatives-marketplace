@@ -2,7 +2,7 @@
 
 End-to-end tests that exercise the full stack: Hardhat node, contract deployment, and subgraph indexing (Graph Node).
 
-> Liquidation is handled by the unified keeper in the [`collateral-margin`](https://github.com/Lumerin-protocol/collateral-margin) repo; these tests no longer run a local keeper.
+> Liquidation is handled by the unified keeper in the [`collateral-margin`](https://github.com/hashpower-io/collateral-margin) repo; these tests no longer run a local keeper.
 
 ## Prerequisites
 

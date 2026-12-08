@@ -87,7 +87,7 @@ implementation is not a TWAP that is merely weak — it is a single oracle round
 That relocates the real risk. Hashprice is BTC price times block reward times blocks per day, divided by network
 hashrate inferred from difficulty. Difficulty steps every 2016 blocks and cannot be moved by a trader; BTC/USD is
 expensive to move. So the *index* is inherently hard to manipulate — but the *feed* is a single external pusher
-(`Lumerin-protocol/hashprice-oracle`, outside this repo) with unknown cadence and unknown signer count, read with
+(`hashpower-io/hashprice-oracle`, outside this repo) with unknown cadence and unknown signer count, read with
 no staleness check at all in settlement (`OptionSettlement.sol:212-216` checks only `answer > 0`, while the margin
 engine enforces `MAX_ORACLE_STALENESS`).
 
@@ -329,7 +329,7 @@ the protocol is counterparty to every trade. That choice determines the shape of
 First, answer two factual questions about the hashprice feed, because three of the decisions below depend on
 them and neither is determinable from this repo:
 
-- **What is the oracle's publish cadence and signer set?** The external `Lumerin-protocol/hashprice-oracle` feed
+- **What is the oracle's publish cadence and signer set?** The external `hashpower-io/hashprice-oracle` feed
   at `0x614dCAfa33AF0705C7b4A37667eF511F400F36d0` (prd) is the single source for all three venues. A one-hour
   staleness window implies roughly hourly rounds, which caps how many independent samples any settlement window
   can collect.
