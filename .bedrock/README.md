@@ -121,7 +121,7 @@ ecs_cluster = {
 # Perps Keeper Service
 perpskeeper_service = {
   create                    = true
-  ghcr_repo                 = "ghcr.io/lumerin-protocol/perps-keeper"
+  ghcr_repo                 = "ghcr.io/hashpower-io/perps-keeper"
   ghcr_imagetag             = "latest-dev"
   svc_name                  = "perps-keeper"
   task_worker_qty           = 1
