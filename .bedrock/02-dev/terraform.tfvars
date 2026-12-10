@@ -6,37 +6,6 @@ ecs_cluster = {
   protect = false
 }
 
-# PerpsKeeper deprecated — unified liquidation keeper runs from collateral-margin
-# (svc-col-mar-keeper-*). Set create=false before apply to tear down ECS/ALB/DNS.
-perpskeeper_service = {
-  create                    = false
-  ghcr_repo                 = "ghcr.io/hashpower-io/perps-keeper"
-  ghcr_imagetag             = "dev-latest"
-  svc_name                  = "perps-keeper"
-  task_worker_qty           = 1
-  cnt_port                  = 3000
-  cnt_name                  = "perps-keeper"
-  task_cpu                  = 256
-  task_ram                  = 512
-  network                   = "base-sepolia"
-  keeper_log_level          = "info"
-}
-
-# Configure MarketMaker Service
-marketmaker_service = {
-  create                   = false
-  ghcr_repo                = "ghcr.io/hashpower-io/perps-market-maker"
-  ghcr_imagetag            = "dev-latest"
-  svc_name                 = "perps-mktmkr"
-  task_worker_qty          = 1
-  cnt_port                 = 3001
-  cnt_name                 = "perps-mktmkr"
-  task_cpu                 = 256
-  task_ram                 = 512
-  network                  = "base-sepolia"
-  maker_log_level          = "info"
-}
-
 ########################################
 # Shared Contract Addresses
 ########################################
@@ -59,8 +28,7 @@ gs_subgraphs = {
 ########################################
 # Perps subgraph monitor looks up foundation-core topics by name:
 #   titanio-dev-hpdx-alerts (Slack; critical composite in non-prod)
-# Legacy perpskeeper/marketmaker services are create=false; their mon modules
-# gate on those flags. Shared monitoring{} block reserved for future use.
+# Shared monitoring{} block reserved for future use.
 
 # DEV environment
 # monitoring_schedule = {

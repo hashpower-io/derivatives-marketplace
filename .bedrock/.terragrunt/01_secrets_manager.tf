@@ -60,17 +60,6 @@ resource "aws_secretsmanager_secret" "perps_keeper" {
   })
 }
 
-resource "aws_secretsmanager_secret_version" "perps_keeper" {
-  count = var.perpskeeper_service.create ? 1 : 0
-  # lifecycle {ignore_changes = [secret_string]}
-  secret_id = aws_secretsmanager_secret.perps_keeper.id
-  secret_string = jsonencode({
-    keeper_private_key   = var.perpskeeper_private_key
-    eth_node_address     = var.ethereum_rpc_url
-    derivatives_subgraph_url = lookup(var.gs_subgraphs, "derivatives", "")
-    oracles_subgraph_url     = lookup(var.gs_subgraphs, "oracles", "")
-  })
-}
 
 ################################################################################
 # Market Maker Secrets
@@ -86,11 +75,3 @@ resource "aws_secretsmanager_secret" "market_maker" {
   })
 }
 
-resource "aws_secretsmanager_secret_version" "market_maker" {
-  count     = var.marketmaker_service.create ? 1 : 0
-  secret_id = aws_secretsmanager_secret.market_maker.id
-  secret_string = jsonencode({
-    maker_private_key = var.marketmaker_private_key
-    eth_node_address  = var.ethereum_rpc_url
-  })
-}

@@ -1,41 +1,10 @@
 #Create Switches for Lumerin Marketplace and Indexer / proxy-router-ui  
 create_core = false
 
-# Collateral-margin looks up ecs-derivatives-marketplace-lmn. Keeper and MM stay off.
+# Collateral-margin looks up ecs-derivatives-marketplace-lmn.
 ecs_cluster = {
   create  = true
   protect = false
-}
-
-# Configure Market Maker Lambda
-# Already false — legacy perps keeper fully off in LMN.
-perpskeeper_service = {
-  create                      = false
-  ghcr_repo                   = "ghcr.io/hashpower-io/perps-keeper"
-  ghcr_imagetag               = "latest"
-  svc_name                    = "perps-keeper"
-  task_worker_qty             = 1
-  cnt_port                    = 3000
-  cnt_name                    = "perps-keeper"
-  task_cpu                    = 256
-  task_ram                    = 512
-  network                     = "base"
-  keeper_log_level            = "info"
-}
-
-# Configure MarketMaker Service
-marketmaker_service = {
-  create                   = false
-  ghcr_repo                = "ghcr.io/hashpower-io/perps-market-maker"
-  ghcr_imagetag            = "latest"
-  svc_name                 = "perps-mktmkr"
-  task_worker_qty          = 1
-  cnt_port                 = 3001
-  cnt_name                 = "perps-mktmkr"
-  task_cpu                 = 256
-  task_ram                 = 512
-  network                  = "base"
-  maker_log_level          = "info"
 }
 
 ########################################
@@ -60,8 +29,7 @@ gs_subgraphs = {
 ########################################
 # Perps subgraph monitor looks up foundation-core topics by name:
 #   titanio-lmn-hpdx-page (critical composite) / titanio-lmn-hpdx-alerts (Slack)
-# Legacy perpskeeper/marketmaker services are create=false; their mon modules
-# gate on those flags. Shared monitoring{} block reserved for future use.
+# Shared monitoring{} block reserved for future use.
 
 # DEV environment
 # monitoring_schedule = {
