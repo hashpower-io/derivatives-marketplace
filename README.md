@@ -55,7 +55,7 @@ graph TD
 
 **Keeper (liquidations)** — Liquidations are handled by the unified cross-venue keeper in the [`collateral-margin`](https://github.com/hashpower-io/collateral-margin) repo, which liquidates underwater accounts across Perps and Futures against the shared `CollateralVault` and `PortfolioMarginEngine`. The former perps-only keeper in this repo has been retired.
 
-**Market Maker** (`market-maker/`) — Automated two-sided liquidity provider for the on-chain CLOB. Places layered limit orders around the oracle price using an Avellaneda-Stoikov inspired quoting strategy, with dynamic spread adjustment based on inventory skew, volatility, and gas conditions. Includes risk controls (position limits, utilization caps, drawdown halt, daily loss limits, gas budgets) and a health-check HTTP endpoint. See [`market-maker/README.md`](market-maker/README.md) for configuration and strategy details.
+**Market Maker** ([`hpdx-market-maker`](https://github.com/hashpower-io/hpdx-market-maker)) — Automated two-sided liquidity provider for the on-chain CLOB. Places layered limit orders around the oracle price using an Avellaneda-Stoikov inspired quoting strategy, with dynamic spread adjustment based on inventory skew, volatility, and gas conditions. Includes risk controls (position limits, utilization caps, drawdown halt, daily loss limits, gas budgets) and a health-check HTTP endpoint. The bot and its ECS Fargate deployment live in [`hpdx-market-maker`](https://github.com/hashpower-io/hpdx-market-maker); see that repo's README for configuration and strategy details.
 
 **E2E Tests** (`e2e/`) — Full-stack integration tests that exercise the system: Hardhat node, contract deployment, and subgraph indexing via Graph Node. Runs against a Dockerized infrastructure stack (Hardhat, Graph Node, IPFS, Postgres). See [`e2e/README.md`](e2e/README.md) for setup instructions.
 
@@ -76,7 +76,6 @@ graph TD
 ```
 contracts/          Solidity smart contracts (Hardhat + Foundry)
 indexer/            Graph Protocol subgraph
-market-maker/       Automated market maker bot (Node.js + viem)
 e2e/                Full-stack integration tests (Docker + Graph Node)
 ```
 
@@ -84,7 +83,7 @@ e2e/                Full-stack integration tests (Docker + Graph Node)
 
 ### Prerequisites
 
-- Node.js 20.x (contracts/indexer) or 22.x (market-maker/e2e)
+- Node.js 20.x (contracts/indexer) or 22.x (e2e)
 - [pnpm](https://pnpm.io/)
 - [Foundry](https://book.getfoundry.sh/) (for Solidity formatting)
 - Docker & Docker Compose (for subgraph development and e2e tests)
@@ -112,16 +111,7 @@ pnpm setup-local       # Codegen, build, create & deploy subgraph
 
 ### Market Maker
 
-```bash
-cd market-maker
-pnpm install
-pnpm start             # Run market maker (reads ../.env)
-pnpm dev               # Development with pretty-printed logs
-pnpm dev:dry           # Dry run (logs what would happen, no txs)
-pnpm test              # Run tests (unit + e2e against local Hardhat)
-```
-
-Add `MAKER_PRIVATE_KEY` to the root `.env` file. See [`market-maker/README.md`](market-maker/README.md) for the full configuration reference.
+The market maker is maintained and deployed from [`hpdx-market-maker`](https://github.com/hashpower-io/hpdx-market-maker) as an ECS Fargate service. See that repo's README for setup, configuration, and run commands.
 
 ### E2E Tests
 

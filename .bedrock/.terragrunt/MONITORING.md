@@ -39,8 +39,7 @@ data "aws_sns_topic" "alerts" {
 ## Alarm pattern (required)
 
 1. **Component metric alarms** — `alarm_actions = []`, `ok_actions = []`.
-2. **One composite per service** — only notifier (subgraph, mktmkr, keeper).
-3. Gate on `marketmaker_service.create` / `perpskeeper_service.create` (or always-on for subgraph).
+2. **One composite per service** — only notifier (subgraph).
 
 Do **not** attach SNS to every component alarm.
 
@@ -54,5 +53,3 @@ Do **not** attach SNS to every component alarm.
 ## This repo
 
 - Perps subgraph: `73_perps_subgraph_monitor.tf` (+ `73_subgraph_index_monitor.py`)
-- Market maker: `05_market_maker_mon.tf` (composite `mktmkr_unhealthy`)
-- Keeper: `05_perps_keeper_mon.tf` (composite `keeper_unhealthy`)
