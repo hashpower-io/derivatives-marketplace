@@ -37,7 +37,7 @@ cast send \
 # For DEV environment
 gh variable set GNS_SUBGRAPH_ID \
   --env dev \
-  --repo Lumerin-protocol/derivatives-marketplace \
+  --repo hashpower-io/derivatives-marketplace \
   --body "<NEW_SUBGRAPH_ID>"
 
 # Repeat for STG and PRD if needed

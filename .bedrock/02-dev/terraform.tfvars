@@ -10,7 +10,7 @@ ecs_cluster = {
 # (svc-col-mar-keeper-*). Set create=false before apply to tear down ECS/ALB/DNS.
 perpskeeper_service = {
   create                    = false
-  ghcr_repo                 = "ghcr.io/lumerin-protocol/perps-keeper"
+  ghcr_repo                 = "ghcr.io/hashpower-io/perps-keeper"
   ghcr_imagetag             = "dev-latest"
   svc_name                  = "perps-keeper"
   task_worker_qty           = 1
@@ -25,7 +25,7 @@ perpskeeper_service = {
 # Configure MarketMaker Service
 marketmaker_service = {
   create                   = false
-  ghcr_repo                = "ghcr.io/lumerin-protocol/perps-market-maker"
+  ghcr_repo                = "ghcr.io/hashpower-io/perps-market-maker"
   ghcr_imagetag            = "dev-latest"
   svc_name                 = "perps-mktmkr"
   task_worker_qty          = 1

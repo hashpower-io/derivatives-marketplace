@@ -49,17 +49,17 @@ graph TD
 
 **Smart Contracts** (`contracts/`) — The core perpetual trading engine. A single upgradeable `HashPowerPerpsDEX` contract implements the full on-chain central limit order book, collateral custody, margin accounting, position management, and liquidation logic. See [`contracts/README.md`](contracts/README.md) for implementation details.
 
-**Hashprice Oracle** — An external Chainlink-compatible price oracle ([`hashprice-oracle`](https://github.com/Lumerin-protocol/hashprice-oracle)) that feeds BTC hashprice data to the contract. The contract reads the oracle through the standard `AggregatorV3Interface`, so any Chainlink-style feed can be swapped in.
+**Hashprice Oracle** — An external Chainlink-compatible price oracle ([`hashprice-oracle`](https://github.com/hashpower-io/hashprice-oracle)) that feeds BTC hashprice data to the contract. The contract reads the oracle through the standard `AggregatorV3Interface`, so any Chainlink-style feed can be swapped in.
 
 **Indexer** (`indexer/`) — A Graph Protocol subgraph that listens to contract events and builds a queryable GraphQL API. It tracks the order book, trade history, user positions, collateral events, and aggregated stats. The frontend and any off-chain services consume data from here instead of reading contract state directly. See [`indexer/README.md`](indexer/README.md) for schema and query examples.
 
-**Keeper (liquidations)** — Liquidations are handled by the unified cross-venue keeper in the [`collateral-margin`](https://github.com/Lumerin-protocol/collateral-margin) repo, which liquidates underwater accounts across Perps and Futures against the shared `CollateralVault` and `PortfolioMarginEngine`. The former perps-only keeper in this repo has been retired.
+**Keeper (liquidations)** — Liquidations are handled by the unified cross-venue keeper in the [`collateral-margin`](https://github.com/hashpower-io/collateral-margin) repo, which liquidates underwater accounts across Perps and Futures against the shared `CollateralVault` and `PortfolioMarginEngine`. The former perps-only keeper in this repo has been retired.
 
 **Market Maker** (`market-maker/`) — Automated two-sided liquidity provider for the on-chain CLOB. Places layered limit orders around the oracle price using an Avellaneda-Stoikov inspired quoting strategy, with dynamic spread adjustment based on inventory skew, volatility, and gas conditions. Includes risk controls (position limits, utilization caps, drawdown halt, daily loss limits, gas budgets) and a health-check HTTP endpoint. See [`market-maker/README.md`](market-maker/README.md) for configuration and strategy details.
 
 **E2E Tests** (`e2e/`) — Full-stack integration tests that exercise the system: Hardhat node, contract deployment, and subgraph indexing via Graph Node. Runs against a Dockerized infrastructure stack (Hardhat, Graph Node, IPFS, Postgres). See [`e2e/README.md`](e2e/README.md) for setup instructions.
 
-**Frontend** ([`futures-marketplace`](https://github.com/Lumerin-protocol/futures-marketplace)) — React-based trading UI shared between futures and perps. Handles order placement, collateral management, position tracking, and trade history. Communicates with the contract via wagmi/viem for writes and the subgraph for reads.
+**Frontend** ([`futures-marketplace`](https://github.com/hashpower-io/futures-marketplace)) — React-based trading UI shared between futures and perps. Handles order placement, collateral management, position tracking, and trade history. Communicates with the contract via wagmi/viem for writes and the subgraph for reads.
 
 ### Data Flow
 
